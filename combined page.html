@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Quikr — Grocery Delivery in 10 Minutes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --green: #1D9E75;
+  --green-dark: #0F6E56;
+  --green-light: #E1F5EE;
+  --purple: #534AB7;
+  --purple-light: #EEEDFE;
+  --amber: #BA7517;
+  --amber-light: #FAEEDA;
+  --coral: #D85A30;
+  --coral-light: #FAECE7;
+  --gray-bg: #F1EFE8;
+  --gray-mid: #888780;
+  --gray-dark: #444441;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f3;
+  --border: rgba(0,0,0,0.12);
+  --border-light: rgba(0,0,0,0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #F1EFE8;
+  color: #1a1a18;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #085041 0%, #1D9E75 50%, #5DCAA5 100%);
+}
+
+/* MAIN APP WRAPPER */
+.app-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #F1EFE8;
+  min-height: 100vh;
+  position: relative;
+  box-shadow: 0 0 40px rgba(0,0,0,0.08);
+  border-radius: 0;
+  overflow-x: hidden;
+}
+
+/* LOGIN OVERLAY (full screen modal style) */
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.3s ease;
+  padding: 1rem;
+}
+
+.login-card {
+  background: #fff;
+  border-radius: 28px;
+  max-width: 400px;
+  width: 100%;
+  padding: 2rem 1.8rem;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  animation: slideUp 0.35s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.logo-center {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.logo-mark {
+  width: 56px;
+  height: 56px;
+  background: var(--green);
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 18px rgba(29,158,117,0.3);
+}
+
+.logo-center h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a18;
+  letter-spacing: -0.5px;
+}
+
+.logo-center p {
+  font-size: 13px;
+  color: var(--gray-mid);
+  margin-top: 2px;
+}
+
+.tabs {
+  display: flex;
+  background: #f5f5f3;
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  margin: 1.2rem 0 1.2rem;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--gray-mid);
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: #fff;
+  color: #1a1a18;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-mid);
+  font-size: 18px;
+}
+
+.input-wrap input {
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: #fafafa;
+  outline: none;
+  transition: all 0.15s;
+}
+
+.input-wrap input:focus {
+  border-color: var(--green);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(29,158,117,0.1);
+}
+
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--gray-mid);
+  font-size: 18px;
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary:hover { background: var(--green-dark); }
+
+.divider {
+  text-align: center;
+  margin: 1.2rem 0;
+  font-size: 12px;
+  color: var(--gray-mid);
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 42%;
+  height: 0.5px;
+  background: var(--border);
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+.btn-google {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.15s;
+}
+
+.btn-google:hover { background: #f5f5f3; }
+
+.msg {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin-bottom: 1rem;
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.msg.error { background: #FCEBEB; color: #501313; }
+.msg.success { background: #E1F5EE; color: #085041; }
+.msg.show { display: flex; }
+
+.demo-hint {
+  background: #EEEDFE;
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  font-size: 12px;
+  color: #3C3489;
+  margin-bottom: 1.2rem;
+  display: flex;
+  gap: 8px;
+}
+
+.phone-wrap {
+  display: flex;
+  gap: 8px;
+}
+
+.country-code {
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fafafa;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.forgot {
+  text-align: right;
+  margin: -4px 0 12px;
+}
+
+.forgot a {
+  font-size: 12px;
+  color: var(--green);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.terms {
+  font-size: 11px;
+  color: var(--gray-mid);
+  text-align: center;
+  margin-top: 1.25rem;
+}
+
+/* MAIN APP (POST LOGIN) */
+.main-app {
+  display: none;
+  background: var(--bg-tertiary);
+  min-height: 100vh;
+}
+
+/* reuse original styles from index but keep scoped inside .main-app */
+.main-app .nav, .main-app .hero, .main-app .prod-grid, .main-app .ai-banner { /* they're already styled globally but safe */
+}
+/* Import all necessary UI styles (already defined in global, but ensure login doesn't break) */
+/* The rest of the app styles are already defined above. We'll embed needed extra component styles */
+
+/* Additional style overrides for home content */
+.prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 0.8rem 1.2rem; scrollbar-width: none; }
+.chip { background: white; border: 0.5px solid var(--border); border-radius: 30px; padding: 6px 15px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.chip.active { background: var(--green); color: white; border-color: var(--green); }
+.section { padding: 0.8rem 1.2rem; }
+.section-title { font-size: 16px; font-weight: 600; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.heatmap-wrap, .basket-wrap, .cart-panel { background: white; border-radius: var(--radius-md); padding: 14px; border: 0.5px solid var(--border); }
+.slot-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+.slot { padding: 6px 12px; border-radius: var(--radius-sm); font-size: 12px; cursor: pointer; }
+.slot.low { background: #E1F5EE; color: #085041; }
+.slot.med { background: #FAEEDA; color: #633806; }
+.slot.high { background: #FAECE7; color: #4A1B0C; }
+.slot.selected { outline: 2px solid var(--green); outline-offset: 2px; }
+.inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cart-btn { background: var(--green); border: none; padding: 6px 14px; border-radius: 30px; color: white; font-weight: 600; }
+.bottom-nav { position: fixed; bottom: 0; max-width: 700px; width: 100%; background: white; border-top: 0.5px solid var(--border); display: flex; padding: 6px 0; z-index: 200; }
+.bnav-item { flex: 1; text-align: center; font-size: 10px; color: var(--gray-mid); cursor: pointer; }
+.bnav-item.active { color: var(--green); }
+.bnav-item i { font-size: 22px; display: block; margin-bottom: 2px; }
+.view { display: none; }
+.view.active { display: block; padding-bottom: 70px; }
+.toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #1a1a18; color: white; border-radius: 40px; padding: 8px 18px; font-size: 13px; opacity: 0; transition: 0.2s; pointer-events: none; z-index: 999; }
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- LOGIN SCREEN (dynamic) -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <div class="logo-center">
+        <div class="logo-mark">Q</div>
+        <h2>quikr</h2>
+        <p>Groceries in 10 minutes</p>
+      </div>
+
+      <div class="tabs" id="authTabs">
+        <div class="tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">Sign in</div>
+        <div class="tab" id="tabSignupBtn" onclick="switchAuthTab('signup')">Create account</div>
+      </div>
+
+      <div class="msg" id="authMsg"><i class="ti ti-info-circle"></i><span id="authMsgText"></span></div>
+      <div class="demo-hint"><i class="ti ti-sparkles"></i><div><strong>Demo mode:</strong> any email + password (min 6 chars)</div></div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginAuthForm">
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <div class="input-wrap">
+            <i class="ti ti-mail"></i>
+            <input type="email" id="loginEmail" placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrap">
+            <i class="ti ti-lock"></i>
+            <input type="password" id="loginPassword" placeholder="Enter password">
+            <button class="eye-btn" onclick="toggleAuthPass('loginPassword',this)"><i class="ti ti-eye-off"></i></button>
+          </div>
+        </div>
+        <div class="forgot"><a onclick="mockForgot()">Forgot password?</a></div>
+        <button class="btn-primary" id="doLoginBtn" onclick="handleLogin()"><i class="ti ti-login"></i> Sign in</button>
+        <div class="divider">or continue with</div>
+        <button class="btn-google" onclick="mockGoogleAuth()"><svg width="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> Continue with Google</button>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signupAuthForm" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Full name</label>
+          <div class="input-wrap"><i class="ti ti-user"></i><input type="text" id="signupName" placeholder="Kasi Annapurna"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <div class="input-wrap"><i class="ti ti-mail"></i><input type="email" id="signupEmail" placeholder="you@example.com"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone number</label>
+          <div class="phone-wrap">
+            <div class="country-code">🇮🇳 +91</div>
+            <div class="input-wrap" style="flex:1"><i class="ti ti-phone"></i><input type="tel" id="signupPhone" maxlength="10" placeholder="9876543210"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrap"><i class="ti ti-lock"></i><input type="password" id="signupPassword" placeholder="Min 6 characters"><button class="eye-btn" onclick="toggleAuthPass('signupPassword',this)"><i class="ti ti-eye-off"></i></button></div>
+        </div>
+        <button class="btn-primary" onclick="handleSignup()"><i class="ti ti-user-plus"></i> Create account</button>
+        <div class="divider">or</div>
+        <button class="btn-google" onclick="mockGoogleAuth()"><svg width="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> Sign up with Google</button>
+      </div>
+      <p class="terms">By continuing you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy</a></p>
+    </div>
+  </div>
+
+  <!-- MAIN APP (after login) -->
+  <div class="main-app" id="mainApp">
+    <!-- we embed the core grocery interface structure, but we'll inject dynamic content -->
+    <nav class="nav" style="background: white; padding: 0 1rem; gap: 8px;">
+      <div class="logo" style="font-weight:700;">quikr</div>
+      <div class="nav-loc" style="display: flex; align-items: center; gap: 4px;"><i class="ti ti-map-pin"></i> <span style="font-size:12px">Vijayawada</span></div>
+      <div class="nav-search" style="flex:1;"><i class="ti ti-search"></i><input id="globalSearch" placeholder="Search groceries..." oninput="handleSearch(this.value)"></div>
+      <button class="cart-btn" onclick="showMainView('cart')"><i class="ti ti-shopping-cart"></i> Cart <span id="mainCartCount">0</span></button>
+    </nav>
+
+    <div id="mainViewContainer">
+      <!-- HOME VIEW -->
+      <div class="view active" id="mainHomeView">
+        <div class="hero" style="background: linear-gradient(135deg,#085041,#1D9E75); padding: 1.5rem; color:white;">
+          <h1>Groceries in 10 min ⚡</h1>
+          <p style="font-size:13px">Fresh daily essentials, delivered fast</p>
+          <div class="eta-badge" style="background: rgba(255,255,255,0.2); border-radius: 20px; display: inline-block; padding: 4px 12px; font-size:12px;"><i class="ti ti-clock"></i> Avg 9 min</div>
+        </div>
+        <div class="ai-banner" style="margin: 1rem; background:#EEEDFE; border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 12px; cursor:pointer;" onclick="showMainView('smartbasket')">
+          <div style="background:#534AB7; width: 36px; height:36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color:white;"><i class="ti ti-brain"></i></div>
+          <div><strong>AI Smart Basket ready</strong><div style="font-size:11px">6 items predicted for you</div></div>
+          <i class="ti ti-arrow-right"></i>
+        </div>
+        <div class="chips" id="categoryChipsMain">
+          <div class="chip active" data-cat="all">All</div>
+          <div class="chip" data-cat="fruits">🥬 Fruits & Veg</div>
+          <div class="chip" data-cat="dairy">🥛 Dairy</div>
+          <div class="chip" data-cat="snacks">🍟 Snacks</div>
+        </div>
+        <div class="section"><div class="section-title">🔥 Top picks</div><div class="prod-grid" id="homeProdGrid"></div></div>
+        <div class="section"><div class="section-title">📦 Delivery slots</div><div class="heatmap-wrap" id="slotWrap"></div></div>
+      </div>
+
+      <!-- SMART BASKET VIEW -->
+      <div class="view" id="mainSmartView">
+        <div style="padding: 1rem; display: flex; align-items: center; gap: 12px;"><button onclick="showMainView('home')" style="background: none; border: none; font-size: 24px;"><i class="ti ti-arrow-left"></i></button><h3>AI Smart Basket</h3></div>
+        <div style="padding:0 1rem"><div id="smartBasketList" class="basket-wrap"></div><button class="btn-primary" style="margin-top: 14px;" onclick="addAllSmartItems()">Add all to cart</button></div>
+      </div>
+
+      <!-- CART VIEW -->
+      <div class="view" id="mainCartView">
+        <div style="padding: 1rem; display: flex; align-items: center; gap: 12px;"><button onclick="showMainView('home')" style="background: none; border: none; font-size: 24px;"><i class="ti ti-arrow-left"></i></button><h3>Your Cart</h3></div>
+        <div style="padding:0 1rem 80px"><div id="cartPanelMain" class="cart-panel"></div></div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="bnav-item active" onclick="showMainView('home')"><i class="ti ti-home"></i><span>Home</span></div>
+      <div class="bnav-item" onclick="showMainView('smartbasket')"><i class="ti ti-brain"></i><span>AI</span></div>
+      <div class="bnav-item" onclick="showMainView('cart')"><i class="ti ti-shopping-cart"></i><span>Cart</span></div>
+    </div>
+  </div>
+  <div class="toast" id="appToast"></div>
+</div>
+
+<script>
+  // ---------- GLOBAL STATE ----------
+  let cartItems = {};  // productId -> qty
+  let currentUser = null;
+  const PRODUCTS = [
+    {id:1, name:'Amul Full Cream Milk', price:28, mrp:30, emoji:'🥛', cat:'dairy', sub:'500ml'},
+    {id:2, name:"Lay's Classic", price:20, mrp:20, emoji:'🍟', cat:'snacks', sub:'52g'},
+    {id:3, name:'Alphonso Mangoes', price:149, mrp:180, emoji:'🥭', cat:'fruits', sub:'1kg'},
+    {id:4, name:'Sprite 750ml', price:42, mrp:45, emoji:'🥤', cat:'beverages', sub:'PET'},
+    {id:5, name:'Britannia Bread', price:45, mrp:50, emoji:'🍞', cat:'snacks', sub:'400g'},
+    {id:6, name:'Dove Soap Pack', price:110, mrp:135, emoji:'🧼', cat:'personal', sub:'3x75g'},
+    {id:7, name:'Fresh Spinach', price:20, mrp:25, emoji:'🥬', cat:'fruits', sub:'200g'},
+    {id:8, name:'Nestlé Curd', price:55, mrp:60, emoji:'🫙', cat:'dairy', sub:'400g'},
+  ];
+  const BASKET_ITEMS = [
+    {id:3, name:'Alphonso Mangoes', emoji:'🥭', reason:'Seasonal fav', price:149},
+    {id:1, name:'Amul Milk', emoji:'🥛', reason:'Ran out', price:28},
+    {id:5, name:'Britannia Bread', emoji:'🍞', reason:'Regular order', price:45},
+  ];
+  const SLOTS = [
+    {time:'Now · 10 min', demand:'low'},{time:'12:00–12:30', demand:'low'},{time:'12:30–1:00', demand:'med'},{time:'1:00–1:30', demand:'high'}
+  ];
+  let activeSlotIdx = 0;
+
+  function showToast(msg) { let t = document.getElementById('appToast'); t.innerText = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
+  function updateCartUI() {
+    let totalQ = Object.values(cartItems).reduce((a,b)=>a+b,0);
+    document.getElementById('mainCartCount').innerText = totalQ;
+    renderCartMain();
+    renderHomeProducts();
+  }
+  function renderHomeProducts(cat='all') {
+    let filtered = cat==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===cat);
+    let grid = document.getElementById('homeProdGrid');
+    if(!grid) return;
+    grid.innerHTML = filtered.map(p => `<div class="prod-card" style="background:white; border-radius:12px; overflow:hidden;"><div class="prod-img" style="font-size:48px; text-align:center; padding:12px;">${p.emoji}</div><div class="prod-body" style="padding:8px;"><div style="font-weight:600;">${p.name}</div><div style="font-size:11px; color:gray">${p.sub}</div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;"><span><b>₹${p.price}</b> ${p.mrp>p.price?`<span style="text-decoration:line-through; font-size:11px;">₹${p.mrp}</span>`:''}</span><div id="ctrl_home_${p.id}">${renderQtyCtrl(p.id)}</div></div></div></div>`).join('');
+    attachCtrlEvents();
+  }
+  function renderQtyCtrl(pid) {
+    let q = cartItems[pid]||0;
+    if(q===0) return `<button class="add-btn" onclick="event.stopPropagation(); modifyCart(${pid},1)">Add</button>`;
+    return `<div style="display:flex; gap:6px;"><button onclick="event.stopPropagation(); modifyCart(${pid},-1)">-</button><span>${q}</span><button onclick="event.stopPropagation(); modifyCart(${pid},1)">+</button></div>`;
+  }
+  function attachCtrlEvents() { /* dynamic, but functions global */ }
+  window.modifyCart = (id, delta) => {
+    let newQ = (cartItems[id]||0)+delta;
+    if(newQ<=0) delete cartItems[id];
+    else cartItems[id]=newQ;
+    updateCartUI();
+    showToast(delta>0 ? 'Added to cart' : 'Updated');
+  };
+  function renderCartMain() {
+    let container = document.getElementById('cartPanelMain');
+    let itemsList = Object.entries(cartItems).map(([id,qty])=> ({...PRODUCTS.find(p=>p.id==parseInt(id)), qty})).filter(Boolean);
+    if(itemsList.length===0) { container.innerHTML = `<div style="text-align:center;padding:2rem;">🛒 Cart empty</div>`; return; }
+    let subtotal = itemsList.reduce((s,i)=>s + i.price*i.qty,0);
+    let delivery = subtotal>=199?0:25;
+    let total = subtotal+delivery+3;
+    container.innerHTML = itemsList.map(i=>`<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:0.5px solid #ddd;"><div><span style="font-size:20px;">${i.emoji}</span> ${i.name}</div><div><button onclick="modifyCart(${i.id},-1)">-</button> ${i.qty} <button onclick="modifyCart(${i.id},1)">+</button> <b>₹${i.price*i.qty}</b></div></div>`).join('') +
+      `<div style="margin-top:12px;"><div>Subtotal: ₹${subtotal}</div><div>Delivery: ${delivery===0?'FREE':`₹${delivery}`}</div><div><b>Total: ₹${total}</b></div><button class="btn-primary" style="margin-top:12px;" onclick="placeOrderMock()">Place order 🚀</button></div>`;
+  }
+  function placeOrderMock() { if(Object.keys(cartItems).length===0) { showToast('Cart empty'); return; } showToast('Order placed! Tracking active'); cartItems = {}; updateCartUI(); showMainView('home'); }
+  function renderSlotsMain() { let wrap = document.getElementById('slotWrap'); if(wrap) wrap.innerHTML = `<div class="slot-row">${SLOTS.map((s,i)=>`<div class="slot ${s.demand} ${activeSlotIdx===i?'selected':''}" onclick="selectSlotMain(${i})">${s.time}</div>`).join('')}</div><div class="slot-legend" style="display:flex;gap:10px;margin-top:8px;"><span>🟢 Fast</span><span>🟠 Moderate</span><span>🔴 Busy</span></div>`; }
+  window.selectSlotMain = (i)=>{ activeSlotIdx=i; renderSlotsMain(); showToast(`Slot ${SLOTS[i].time} selected`); };
+  function renderSmartBasket() { let cont = document.getElementById('smartBasketList'); cont.innerHTML = BASKET_ITEMS.map(b=>`<div style="display:flex; gap:12px; padding:10px 0; border-bottom: 0.5px solid #eee;"><div>${b.emoji}</div><div><strong>${b.name}</strong><div style="font-size:11px;">${b.reason}</div></div><div style="margin-left:auto;">₹${b.price}<button class="b-add-btn" style="margin-left:12px;" onclick="addSingleSmart(${b.id})">Add</button></div></div>`).join(''); }
+  window.addSingleSmart = (pid) => { modifyCart(pid,1); renderSmartBasket(); };
+  window.addAllSmartItems = () => { BASKET_ITEMS.forEach(b=>{ modifyCart(b.id,1); }); showToast('6 items added!'); showMainView('cart'); };
+  function showMainView(view) {
+    document.querySelectorAll('#mainViewContainer .view').forEach(v=>v.classList.remove('active'));
+    document.getElementById(`main${view.charAt(0).toUpperCase()+view.slice(1)}View`).classList.add('active');
+    document.querySelectorAll('.bnav-item').forEach(b=>b.classList.remove('active'));
+    if(view==='home') document.querySelector('.bnav-item[onclick*="home"]').classList.add('active');
+    if(view==='smartbasket') document.querySelector('.bnav-item[onclick*="smartbasket"]').classList.add('active');
+    if(view==='cart') document.querySelector('.bnav-item[onclick*="cart"]').classList.add('active');
+    if(view==='home') { renderHomeProducts(); renderSlotsMain(); }
+    if(view==='smartbasket') renderSmartBasket();
+    if(view==='cart') renderCartMain();
+  }
+  function handleSearch(val) { if(val.length>1){ let filtered = PRODUCTS.filter(p=>p.name.toLowerCase().includes(val.toLowerCase())); document.getElementById('homeProdGrid').innerHTML = filtered.map(p=>`<div>${p.emoji} ${p.name}</div>`).join(''); } else renderHomeProducts(); }
+
+  // AUTH HANDLERS
+  function switchAuthTab(tab) {
+    document.getElementById('loginAuthForm').style.display = tab==='login'?'block':'none';
+    document.getElementById('signupAuthForm').style.display = tab==='signup'?'block':'none';
+    document.getElementById('tabLoginBtn').classList.toggle('active', tab==='login');
+    document.getElementById('tabSignupBtn').classList.toggle('active', tab==='signup');
+    clearAuthMsg();
+  }
+  function clearAuthMsg() { document.getElementById('authMsg').className='msg'; }
+  function showAuthMsg(text,type) { let el = document.getElementById('authMsg'); document.getElementById('authMsgText').innerText=text; el.className=`msg ${type} show`; }
+  function toggleAuthPass(id,btn) { let inp = document.getElementById(id); let t = inp.type==='password'?'text':'password'; inp.type=t; btn.innerHTML = `<i class="ti ti-eye${t==='password'?'-off':''}"></i>`; }
+  function mockForgot() { showAuthMsg('Reset link sent (demo).','success'); }
+  function handleLogin() {
+    let email = document.getElementById('loginEmail').value.trim();
+    let pass = document.getElementById('loginPassword').value;
+    if(!email || !email.includes('@')) return showAuthMsg('Valid email required','error');
+    if(pass.length<6) return showAuthMsg('Password min 6 chars','error');
+    currentUser = { name: email.split('@')[0], email };
+    sessionStorage.setItem('quikr_user', JSON.stringify(currentUser));
+    proceedToApp();
+  }
+  function handleSignup() {
+    let name = document.getElementById('signupName').value.trim();
+    let email = document.getElementById('signupEmail').value.trim();
+    let phone = document.getElementById('signupPhone').value.trim();
+    let pass = document.getElementById('signupPassword').value;
+    if(!name) return showAuthMsg('Full name required','error');
+    if(!email || !email.includes('@')) return showAuthMsg('Valid email','error');
+    if(phone.length!==10) return showAuthMsg('10-digit phone','error');
+    if(pass.length<6) return showAuthMsg('Password min 6 chars','error');
+    currentUser = { name, email };
+    sessionStorage.setItem('quikr_user', JSON.stringify(currentUser));
+    proceedToApp();
+  }
+  function mockGoogleAuth() { currentUser = { name:'Google User', email:'demo@quikr.in' }; sessionStorage.setItem('quikr_user', JSON.stringify(currentUser)); proceedToApp(); }
+  function proceedToApp() {
+    document.getElementById('loginOverlay').style.display = 'none';
+    document.getElementById('mainApp').style.display = 'block';
+    renderHomeProducts();
+    renderSlotsMain();
+    updateCartUI();
+    showMainView('home');
+  }
+  function checkExistingSession() { let u = sessionStorage.getItem('quikr_user'); if(u) { currentUser = JSON.parse(u); proceedToApp(); } else { document.getElementById('loginOverlay').style.display = 'flex'; document.getElementById('mainApp').style.display = 'none'; } }
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('loginOverlay').style.display = 'flex';
+    document.getElementById('mainApp').style.display = 'none';
+    checkExistingSession();
+    document.querySelectorAll('.chip').forEach(c => { c.addEventListener('click', function() { let cat = this.dataset.cat; document.querySelectorAll('.chip').forEach(ch=>ch.classList.remove('active')); this.classList.add('active'); renderHomeProducts(cat); }); });
+  });
+  window.renderHomeProducts = renderHomeProducts;
+</script>
+</body>
+</html>
